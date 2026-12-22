@@ -45,23 +45,22 @@ lazy val sttp = (project in file("sttp"))
   .settings(
     name := "simple-scala-json-rpc-sttp",
     publishing,
-    libraryDependencies += "com.softwaremill.sttp.client3" %% "core" % "3.11.0",
+    libraryDependencies += "com.softwaremill.sttp.client3" %% "core" % "3.11.1",
     libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.19" % Test,
     libraryDependencies ++= Seq(
       "org.http4s" %% "http4s-dsl" % http4sVersion % Test,
       "org.http4s" %% "http4s-ember-server" % http4sVersion % Test,
       "org.http4s" %% "http4s-ember-client" % http4sVersion % Test,
-      "com.softwaremill.sttp.client3" %% "async-http-client-backend-cats" % "3.11.0" % Test
+      "com.softwaremill.sttp.client3" %% "async-http-client-backend-cats" % "3.11.1" % Test
     ),
     common
   )
 
-lazy val core = (project in file("core"))
-  .settings(
-    name := "simple-scala-json-rpc-core",
-    publishing,
-    libraryDependencies += "org.typelevel" %% "cats-core" % "2.13.0",
-    libraryDependencies += "org.playframework" %% "play-json" % "3.0.6",
-    libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.19" % Test,
-    common
-  )
+lazy val core = (project in file("core")).settings(
+  name := "simple-scala-json-rpc-core",
+  publishing,
+  libraryDependencies += "org.typelevel" %% "cats-core" % "2.13.0",
+  libraryDependencies += "org.playframework" %% "play-json" % "3.0.6",
+  libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.19" % Test,
+  common
+)
